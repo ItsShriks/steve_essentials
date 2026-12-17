@@ -25,6 +25,16 @@ This metapackage contains the following sub-packages:
 - **`neo_sick_s300-2`**: Driver for the SICK S300 safety laser scanners.
 - **`neo_teleop2`**: Teleoperation nodes specifically tuned for the MMO-700 kinematics.
 
+### Steve's changes to the Neobotix drivers (`test` branch)
+- **`neo_teleop2`**: F710 X/D detection, stop on `/joy` dropout, engage only with centred sticks, sticks
+  count as centred after a receiver reconnect, and LB (`inhibit_button`) silences the base teleop while the
+  arm joystick is used. See [`neo_teleop2/README.md`](neo_teleop2/README.md).
+- **`neo_kinematics_omnidrive2`**: `cmd_vel` timeout really stops the base, longer timeouts against
+  stop-and-go, drives reactivated after a motor-power dip. See
+  [`neo_kinematics_omnidrive2/README.md`](neo_kinematics_omnidrive2/README.md).
+- What every joystick button does (base, arm, gripper, bringup restart): `steve_hardware_bringup` README,
+  "Joystick".
+
 ### Third-Party Drivers
 - **`joystick_drivers`**: Standard ROS 2 joystick drivers (`joy` package) to interface with gamepads (e.g., Logitech F710).
 - **`realsense-ros`**: Official ROS 2 wrapper for Intel RealSense cameras (L515, D435, etc.).
@@ -33,7 +43,7 @@ This metapackage contains the following sub-packages:
 
 ## Intel RealSense Setup (`realsense-ros`)
 
-The `realsense-ros` package included here provides the driver for the **L515 LiDAR Depth Camera** mounted on the robot's pan-tilt unit.
+The `realsense-ros` package included here provides the driver for the RealSense cameras: the **L515** of the pan-tilt unit (the tower is off the robot since 2026-12-16) and the **D435i** wrist camera on the gripper (its USB goes to the PC; started with steve_wbc `gripper_camera.launch.py`).
 
 ### Key Launch Commands
 To launch the camera driver independently (for testing):
